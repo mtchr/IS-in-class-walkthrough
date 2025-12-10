@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bake the World a Butter Place</title>
+  <style>
+    :root {
+      /* warm, bread-like palette */
+      --bg: #f8f1e7;
+      --bg-alt: #f4e3cd;
+      --card: #fff8ee;
+      --crumb: #f0d8b8;
+      --crust: #c78b4b;
+      --text-main: #4d3423;
+      --text-soft: #7b5a3a;
+      --accent: #d99b5a;
+      --accent-soft: #f1b97a;
+      --accent-light: #ffe3bd;
+      --tab-bg: #f1e0cb;
+      --tab-active: #ffffff;
+      --border-soft: #e0c7a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: radial-gradient(circle at top, #fbead1 0%, #f8f1e7 60%, #f3e4d3 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 1.5rem 0.75rem 2.5rem;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 25px rgba(151, 109, 68, 0.2);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 1.8rem 1.8rem 1.3rem;
+      background: linear-gradient(180deg, #fbe6c7, #f6dec0);
+      border-bottom: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.03em;
+      color: var(--crust);
+      margin-bottom: 0.35rem;
+    }
+
+    header h2 {
+      font-size: 1rem;
+      color: var(--text-soft);
+    }
+
+    main {
+      padding: 1.5rem 1.8rem 2rem;
+    }
+
+    /* tabs */
+
+    .tabs {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-buttons button {
+      border: 1px solid var(--border-soft);
+      border-bottom: none;
+      background: var(--tab-bg);
+      color: var(--text-soft);
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-buttons button.active {
+      background: var(--tab-active);
+      color: var(--crust);
+      font-weight: 600;
+      box-shadow: 0 -2px 4px rgba(165, 110, 60, 0.12);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 1rem 0 0;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* content styling */
+
+    section.card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--crust);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.5rem;
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin-left: 1.1rem;
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .subheading {
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+
+    .picture-idea {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      background: var(--accent-light);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      margin-top: 0.3rem;
+    }
+
+    .picture-idea strong {
+      color: var(--crust);
+      font-weight: 600;
+    }
+
+    .bread-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .bread-links a {
+      display: block;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    .bread-links a span {
+      display: block;
+      font-weight: 600;
+      color: var(--crust);
+      margin-bottom: 0.1rem;
+    }
+
+    .bread-links a:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    a {
+      color: var(--crust);
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 0.9rem 1.8rem 1.3rem;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      background: #f0dcc0;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 1.5rem 1.1rem 1.1rem;
+      }
+      main {
+        padding: 1.25rem 1.1rem 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Bake the World a Butter Place</h1>
+      <h2>A cozy, oven‑only guide to homemade bread at home.</h2>
+      <div class="page"><a href="index.html">Home</a></div>
+    </header>
+
+    <main>
+      <!-- Tab bar -->
+      <div class="tabs">
+        <div class="tab-buttons">
+          <button class="active" data-tab="tab-basics">1. Ingredients</button>
+          <button data-tab="tab-dough">2. Mix & Knead</button>
+          <button data-tab="tab-rise">3. Rise & Shape</button>
+          <button data-tab="tab-bake">4. Bake & Cool</button>
+          <button data-tab="tab-bread-types">Bread Types & Recipes</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Ingredients -->
+      <div id="tab-basics" class="tab-panel active">
+        <section class="card">
+          <h3>Simple ingredients & tools</h3>
+          <p>This method uses just everyday pantry items and a regular oven—no mixer or bread machine needed. [web:18][web:24]</p>
+          <p class="subheading">You will need</p>
+          <ul>
+            <li>Flour: all‑purpose, bread, or whole‑wheat.</li>
+            <li>Yeast: active dry or instant.</li>
+            <li>Water: lukewarm, never hot.</li>
+            <li>Salt: for flavor.</li>
+            <li>Optional enrichments: sugar or honey, butter or oil, milk, eggs.</li>
+            <li>Basic tools: large bowl, spoon, clean countertop, baking sheet or loaf pan, and an oven.</li>
+          </ul>
+          <div class="picture-idea">
+            <strong>Picture idea:</strong> Overhead shot of flour, a small bowl of yeast, a jug of water, and a pat of butter on a wooden table in warm morning light.
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab 2: Dough -->
+      <div id="tab-dough" class="tab-panel">
+        <section class="card">
+          <h3>Mixing and kneading the dough</h3>
+          <p>Start by waking up the yeast, then build the dough in stages until it is smooth and stretchy. [web:18][web:21]</p>
+          <p class="subheading">Step‑by‑step</p>
+          <ul>
+            <li><strong>Bloom the yeast:</strong> Stir a little sugar or honey into lukewarm water, sprinkle yeast on top, and let it get foamy.</li>
+            <li><strong>Add dry ingredients:</strong> Stir in flour and salt, a cup at a time, until you have a shaggy dough.</li>
+            <li><strong>Add fat if using:</strong> Mix in melted butter or oil for softer sandwich‑style loaves.</li>
+            <li><strong>Knead by hand:</strong> Turn the dough onto a lightly floured surface and knead 8–10 minutes until smooth and elastic.</li>
+          </ul>
+          <div class="picture-idea">
+            <strong>Picture idea:</strong> Sequence of three photos: bubbly yeast in a jar, shaggy dough in a bowl, then smooth dough being kneaded on a wooden board.
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab 3: Rise & Shape -->
+      <div id="tab-rise" class="tab-panel">
+        <section class="card">
+          <h3>Letting the dough rise and shaping</h3>
+          <p>Gentle rising and shaping give your bread its soft crumb and familiar loaf shape. [web:24]</p>
+          <p class="subheading">First rise</p>
+          <ul>
+            <li>Form the dough into a ball and place it in a lightly oiled bowl.</li>
+            <li>Cover with a clean towel or plastic wrap.</li>
+            <li>Let it rise in a warm, draft‑free spot until doubled in size.</li>
+          </ul>
+          <p class="subheading">Shape the loaf</p>
+          <ul>
+            <li>Gently press out air, then roll or tuck the dough into a log.</li>
+            <li>Place seam‑side down in a greased loaf pan or on a baking sheet.</li>
+            <li>Cover again and let it puff up until roughly doubled.</li>
+          </ul>
+          <div class="picture-idea">
+            <strong>Picture idea:</strong> Before‑and‑after photos of dough in the same bowl, first small and smooth, then risen and domed, plus a neat loaf in a pan ready to bake.
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab 4: Bake & Cool -->
+      <div id="tab-bake" class="tab-panel">
+        <section class="card">
+          <h3>Baking and cooling in the oven</h3>
+          <p>Proper baking and cooling make the crust golden and the inside tender. [web:21]</p>
+          <p class="subheading">Bake</p>
+          <ul>
+            <li>Preheat the oven according to your recipe (many beginner loaves bake around 350–425°F).</li>
+            <li>Score the top with a sharp knife if desired so it expands nicely.</li>
+            <li>Bake until deeply golden and the loaf sounds hollow when tapped on the bottom.</li>
+          </ul>
+          <p class="subheading">Cool & slice</p>
+          <ul>
+            <li>Transfer to a cooling rack and let rest at least 20–30 minutes.</li>
+            <li>Slice with a sharp serrated knife so the crumb does not squish.</li>
+          </ul>
+          <div class="picture-idea">
+            <strong>Picture idea:</strong> Loaf on a wire rack with slices fanned out, steam visible and a small dish of butter beside it on a pale linen cloth.
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab 5: Bread types & links -->
+      <div id="tab-bread-types" class="tab-panel">
+        <section class="card">
+          <h3>Explore different breads (with recipes)</h3>
+          <p>Use the same oven‑only method and follow these recipe links for specific styles of bread. [web:20][web:31][web:34]</p>
+          <div class="bread-links">
+            <a href="https://butterwithasideofbread.com/homemade-bread/" target="_blank" rel="noopener">
+              <span>Everyday sandwich bread</span>
+              Soft, simple loaf baked in a regular oven (no bread machine).
+            </a>
+            <a href="https://1840farm.com/2018/01/homemade-bread-without-a-mixer/" target="_blank" rel="noopener">
+              <span>Hand‑mixed white bread</span>
+              Step‑by‑step guide to making bread entirely by hand.
+            </a>
+            <a href="https://homemadehome.com/easy-rustic-sourdough-bread/" target="_blank" rel="noopener">
+              <span>Rustic sourdough</span>
+              Beginner‑friendly sourdough loaf with a classic chewy crust. [web:34]
+            </a>
+            <a href="https://homemadehome.com/easy-cinnamon-english-muffin-bread/" target="_blank" rel="noopener">
+              <span>Cinnamon English muffin bread</span>
+              Toastable, cinnamon‑swirled loaf baked in a pan. [web:34]
+            </a>
+            <a href="https://recipesfromleftovers.com/no-knead-overnight-crusty-bread/" target="_blank" rel="noopener">
+              <span>No‑knead crusty bread</span>
+              Let time do the work; bake in a hot oven for a crackly crust. [web:31]
+            </a>
+            <a href="https://recipesfromleftovers.com/whole-grain-artisan-bread/" target="_blank" rel="noopener">
+              <span>Whole‑grain artisan loaf</span>
+              Hearty, rustic bread with whole grains baked in the oven. [web:31]
+            </a>
+            <a href="https://www.liveeatlearn.com/types-of-bread/" target="_blank" rel="noopener">
+              <span>More bread styles</span>
+              Visual overview of dozens of breads from baguettes to focaccia. [web:20]
+            </a>
+          </div>
+          <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-soft);">
+            These external sites belong to individual recipe creators; use them as inspiration and always respect their copyright.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Warm, single‑page home bread guide with tabbed sections and links to detailed recipes from independent authors. [web:18][web:21][web:20][web:31][web:34]
+    </footer>
+  </div>
+
+  <script>
+    // Simple tab behavior
+    const buttons = document.querySelectorAll(".tab-buttons button");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+
+        buttons.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

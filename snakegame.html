@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Retro Snake – Skins Edition</title>
+  <style>
+    :root {
+      --bg: #111018;
+      --bg-grid: #181722;
+      --border: #444055;
+      --hud-bg: #1f1d2a;
+      --text-main: #f8f6ff;
+      --text-soft: #c1bdd8;
+      --accent: #ffdd4a;
+      --accent2: #ff7b7b;
+      --accent3: #4af2a1;
+      --stormtrooper-main: #f5f5f5;
+      --stormtrooper-lines: #202531;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #27233a 0%, #13111c 40%, #08070c 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(14, 13, 23, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      z-index: 10;
+      font-size: 0.9rem;
+    }
+
+    .hud-left,
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .value {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--border);
+      background: #252338;
+      font-size: 0.75rem;
+    }
+
+    select {
+      background: #252338;
+      color: var(--text-main);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #17161d;
+      border: none;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 221, 74, 0.4);
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+
+    #game {
+      display: block;
+      position: fixed;
+      top: 2.2rem; /* below HUD */
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - 2.2rem);
+      background: repeating-linear-gradient(
+          to right,
+          var(--bg-grid),
+          var(--bg-grid) 16px,
+          #151321 16px,
+          #151321 17px
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          var(--bg-grid),
+          var(--bg-grid) 16px,
+          #151321 16px,
+          #151321 17px
+        );
+    }
+
+    /* overlay for intro & game over */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 5, 10, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .overlay-box {
+      max-width: 480px;
+      background: #1c1927;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.3rem 1.4rem 1.1rem;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .overlay h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .overlay h2 {
+      font-size: 1rem;
+      color: var(--text-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    .overlay ul {
+      margin: 0.35rem 0 0.6rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .overlay li {
+      margin-bottom: 0.25rem;
+    }
+
+    .overlay-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .fruit-preview {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .fruit-preview span {
+      display: inline-block;
+      padding: 0.05rem 0.25rem;
+      border-radius: 6px;
+      background: #252338;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-left">
+      <div>
+        <div class="label">Score</div>
+        <div class="value" id="score">0</div>
+      </div>
+      <div>
+        <div class="label">Lives</div>
+        <div class="value" id="lives">3</div>
+      </div>
+      <div class="chip">Arrow keys / WASD to move</div>
+    </div>
+    <div class="hud-right">
+      <div>
+        <div class="label">Snake skin</div>
+        <select id="skinSelect">
+          <option value="classic">Classic Green</option>
+          <option value="neon">Neon Grid</option>
+          <option value="pastel">Pastel Pixel</option>
+          <option value="stormtrooper">Star Wars – Stormtrooper</option>
+        </select>
+      </div>
+      <button id="btnRestart">Restart</button>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div class="overlay" id="introOverlay">
+    <div class="overlay-box">
+      <h1>Retro Snake – Skins Edition</h1>
+      <h2>Guide your modern snake across a retro grid, eat fruit, and dodge your own tail.</h2>
+      <p style="font-size:0.92rem;">How to play:</p>
+      <ul>
+        <li>Use <strong>Arrow keys</strong> or <strong>WASD</strong> to move.</li>
+        <li>Eat the <strong>fruit</strong> to grow and gain points; the fruit type changes every time.</li>
+        <li>Avoid hitting the walls or your own body. Each crash costs a life.</li>
+        <li>You start with <strong>3 lives</strong>. When they are gone, the game ends.</li>
+        <li>Change your look using the <strong>Snake skin</strong> selector (includes a Stormtrooper helmet skin).</li>
+      </ul>
+      <div class="overlay-footer">
+        <div class="fruit-preview">
+          <span>🍎</span><span>🍌</span><span>🍇</span><span>🍓</span>
+        </div>
+        <button id="btnStart">Start game</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Basic game setup inspired by common HTML5 Canvas Snake patterns. [web:35][web:36][web:40]
+
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const scoreEl = document.getElementById("score");
+    const livesEl = document.getElementById("lives");
+    const skinSelect = document.getElementById("skinSelect");
+    const btnRestart = document.getElementById("btnRestart");
+    const introOverlay = document.getElementById("introOverlay");
+    const btnStart = document.getElementById("btnStart");
+
+    let gridSize = 24; // size of one cell in pixels
+    let tileCountX, tileCountY;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight - document.querySelector(".hud").offsetHeight;
+      tileCountX = Math.floor(canvas.width / gridSize);
+      tileCountY = Math.floor(canvas.height / gridSize);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Game state
+    let snake, direction, nextDirection, food, score, lives, gameOver, gameLoop, introShown = false;
+
+    const fruitTypes = [
+      { emoji: "🍎", color: "#ff5964" },
+      { emoji: "🍌", color: "#ffda79" },
+      { emoji: "🍇", color: "#9b5cff" },
+      { emoji: "🍊", color: "#ff9f1c" },
+      { emoji: "🍓", color: "#ff4e7a" },
+      { emoji: "🍉", color: "#3ddc97" }
+    ];
+
+    let currentFruit = fruitTypes[0];
+
+    function resetGame() {
+      const startX = Math.floor(tileCountX / 2);
+      const startY = Math.floor(tileCountY / 2);
+      snake = [
+        { x: startX, y: startY },
+        { x: startX - 1, y: startY },
+        { x: startX - 2, y: startY }
+      ];
+      direction = { x: 1, y: 0 };
+      nextDirection = { x: 1, y: 0 };
+      score = 0;
+      lives = 3;
+      gameOver = false;
+      scoreEl.textContent = score;
+      livesEl.textContent = lives;
+      spawnFood();
+    }
+
+    function spawnFood() {
+      let newFood;
+      let valid = false;
+      while (!valid) {
+        newFood = {
+          x: Math.floor(Math.random() * tileCountX),
+          y: Math.floor(Math.random() * tileCountY)
+        };
+        valid = !snake.some(seg => seg.x === newFood.x && seg.y === newFood.y);
+      }
+      food = newFood;
+      currentFruit = fruitTypes[Math.floor(Math.random() * fruitTypes.length)];
+    }
+
+    function gameStep() {
+      // Apply nextDirection once per tick to prevent instant backtracking
+      direction = nextDirection;
+
+      // Move snake
+      const head = snake[0];
+      const newHead = { x: head.x + direction.x, y: head.y + direction.y };
+
+      // Wall collision
+      if (
+        newHead.x < 0 ||
+        newHead.y < 0 ||
+        newHead.x >= tileCountX ||
+        newHead.y >= tileCountY
+      ) {
+        loseLife();
+        return;
+      }
+
+      // Self collision
+      if (snake.some(seg => seg.x === newHead.x && seg.y === newHead.y)) {
+        loseLife();
+        return;
+      }
+
+      snake.unshift(newHead);
+
+      // Food collision
+      if (newHead.x === food.x && newHead.y === food.y) {
+        score += 10;
+        scoreEl.textContent = score;
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      draw();
+    }
+
+    function loseLife() {
+      lives--;
+      livesEl.textContent = lives;
+      if (lives <= 0) {
+        gameOver = true;
+        clearInterval(gameLoop);
+        showGameOver();
+        return;
+      }
+      // Reset snake in center, keep score and fruit
+      const startX = Math.floor(tileCountX / 2);
+      const startY = Math.floor(tileCountY / 2);
+      snake = [
+        { x: startX, y: startY },
+        { x: startX - 1, y: startY },
+        { x: startX - 2, y: startY }
+      ];
+      direction = { x: 1, y: 0 };
+      nextDirection = { x: 1, y: 0 };
+    }
+
+    function startLoop() {
+      if (gameLoop) clearInterval(gameLoop);
+      gameLoop = setInterval(gameStep, 90);
+    }
+
+    function draw() {
+      // Clear background
+      ctx.fillStyle = "#111018";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw subtle grid (already from CSS, but we can darken edges)
+      ctx.strokeStyle = "rgba(30,26,45,0.7)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+      // Draw food (fruit)
+      const foodX = food.x * gridSize;
+      const foodY = food.y * gridSize;
+      ctx.fillStyle = currentFruit.color;
+      ctx.beginPath();
+      ctx.roundRect(
+        foodX + 4,
+        foodY + 4,
+        gridSize - 8,
+        gridSize - 8,
+        6
+      );
+      ctx.fill();
+      ctx.font = `${gridSize - 10}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#111018";
+      ctx.fillText(
+        currentFruit.emoji,
+        foodX + gridSize / 2,
+        foodY + gridSize / 2 + 1
+      );
+
+      // Draw snake segments by skin
+      const skin = skinSelect.value;
+      snake.forEach((seg, index) => {
+        const x = seg.x * gridSize;
+        const y = seg.y * gridSize;
+        const isHead = index === 0;
+
+        if (skin === "classic") {
+          drawSegmentClassic(x, y, isHead);
+        } else if (skin === "neon") {
+          drawSegmentNeon(x, y, isHead);
+        } else if (skin === "pastel") {
+          drawSegmentPastel(x, y, isHead);
+        } else if (skin === "stormtrooper") {
+          drawSegmentStormtrooper(x, y, isHead);
+        }
+      });
+    }
+
+    function drawSegmentClassic(x, y, isHead) {
+      ctx.fillStyle = isHead ? "#4af2a1" : "#1db954";
+      ctx.strokeStyle = "#0b3d2e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(
+        x + 3,
+        y + 3,
+        gridSize - 6,
+        gridSize - 6,
+        5
+      );
+      ctx.fill();
+      ctx.stroke();
+      if (isHead) {
+        ctx.fillStyle = "#111018";
+        const eyeSize = 3;
+        ctx.beginPath();
+        ctx.arc(x + gridSize - 10, y + 8, eyeSize, 0, Math.PI * 2);
+        ctx.arc(x + gridSize - 10, y + gridSize - 8, eyeSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawSegmentNeon(x, y, isHead) {
+      const grad = ctx.createLinearGradient(x, y, x + gridSize, y + gridSize);
+      grad.addColorStop(0, "#ff00ff");
+      grad.addColorStop(1, "#00e5ff");
+      ctx.fillStyle = grad;
+      ctx.shadowColor = "#ff00ff";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.roundRect(
+        x + 4,
+        y + 4,
+        gridSize - 8,
+        gridSize - 8,
+        7
+      );
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      if (isHead) {
+        ctx.fillStyle = "#111018";
+        ctx.fillRect(x + gridSize / 2 - 5, y + gridSize / 2 - 2, 10, 4);
+      }
+    }
+
+    function drawSegmentPastel(x, y, isHead) {
+      ctx.fillStyle = isHead ? "#ffb3c6" : "#cdeac0";
+      ctx.strokeStyle = "#f7d6e0";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(
+        x + 5,
+        y + 5,
+        gridSize - 10,
+        gridSize - 10,
+        5
+      );
+      ctx.fill();
+      ctx.stroke();
+      if (isHead) {
+        ctx.fillStyle = "#7f5539";
+        ctx.beginPath();
+        ctx.arc(x + gridSize / 2, y + gridSize / 2, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Stormtrooper helmet style head, simple rectangular body
+    function drawSegmentStormtrooper(x, y, isHead) {
+      if (isHead) {
+        const w = gridSize - 6;
+        const h = gridSize - 4;
+        const offsetX = x + 3;
+        const offsetY = y + 2;
+
+        // helmet base
+        ctx.fillStyle = getComputedStyle(document.documentElement)
+          .getPropertyValue("--stormtrooper-main")
+          .trim();
+        ctx.strokeStyle = getComputedStyle(document.documentElement)
+          .getPropertyValue("--stormtrooper-lines")
+          .trim();
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(offsetX, offsetY, w, h, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // visor
+        ctx.fillStyle = getComputedStyle(document.documentElement)
+          .getPropertyValue("--stormtrooper-lines")
+          .trim();
+        ctx.fillRect(
+          offsetX + w * 0.18,
+          offsetY + h * 0.3,
+          w * 0.64,
+          h * 0.18
+        );
+
+        // mouth line
+        ctx.fillRect(
+          offsetX + w * 0.25,
+          offsetY + h * 0.7,
+          w * 0.5,
+          2
+        );
+      } else {
+        ctx.fillStyle = "#d0d0d0";
+        ctx.strokeStyle = "#7b7b7b";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(
+          x + 5,
+          y + 5,
+          gridSize - 10,
+          gridSize - 10,
+          3
+        );
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    // Input handling
+    window.addEventListener("keydown", e => {
+      const key = e.key.toLowerCase();
+      if (key === "arrowup" || key === "w") {
+        if (direction.y === 1) return;
+        nextDirection = { x: 0, y: -1 };
+      } else if (key === "arrowdown" || key === "s") {
+        if (direction.y === -1) return;
+        nextDirection = { x: 0, y: 1 };
+      } else if (key === "arrowleft" || key === "a") {
+        if (direction.x === 1) return;
+        nextDirection = { x: -1, y: 0 };
+      } else if (key === "arrowright" || key === "d") {
+        if (direction.x === -1) return;
+        nextDirection = { x: 1, y: 0 };
+      }
+
+      // Quick restart on Space when game over
+      if (gameOver && key === " ") {
+        initGame(false);
+      }
+    });
+
+    // Intro overlay logic – only once
+    function initGame(showIntro = true) {
+      resetGame();
+      draw();
+      if (showIntro && !introShown) {
+        introOverlay.classList.remove("hidden");
+      } else {
+        introOverlay.classList.add("hidden");
+        startLoop();
+      }
+    }
+
+    btnStart.addEventListener("click", () => {
+      introShown = true;
+      introOverlay.classList.add("hidden");
+      startLoop();
+    });
+
+    btnRestart.addEventListener("click", () => {
+      introShown = true; // do not show instructions again
+      initGame(false);
+    });
+
+    function showGameOver() {
+      const box = introOverlay.querySelector(".overlay-box");
+      box.innerHTML = `
+        <h1>Game Over</h1>
+        <h2>Your score: ${score}</h2>
+        <p style="font-size:0.92rem; margin-top:0.4rem;">Press <strong>Restart</strong> above or hit space to try again.</p>
+      `;
+      introOverlay.classList.remove("hidden");
+    }
+
+    // Start initial game with intro
+    initGame(true);
+  </script>
+</body>
+</html>

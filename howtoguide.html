@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bake the World a Butter Place</title>
+  <style>
+    :root {
+      --bg: #0b1b30;
+      --bg-alt: #12243d;
+      --card: #182a45;
+      --accent: #4aa8ff;
+      --accent-soft: #7fc4ff;
+      --accent-strong: #1c6dd0;
+      --text: #ecf4ff;
+      --muted: #b6c7e3;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b3358 0%, #050b16 60%, #02040a 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 3rem;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(14, 32, 58, 0.96), rgba(7, 17, 34, 0.98));
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(125, 178, 255, 0.2);
+      overflow: hidden;
+    }
+    header {
+      padding: 2.5rem 2rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #254879 0%, #0b192e 55%, #050b16 100%);
+      border-bottom: 1px solid rgba(125, 178, 255, 0.25);
+    }
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      text-shadow: 0 0 22px rgba(89, 179, 255, 0.7);
+      margin-bottom: 0.4rem;
+    }
+    header h2 {
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    main {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(250px, 2fr);
+      gap: 1.75rem;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+    section {
+      margin-bottom: 1.75rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+      color: var(--accent-soft);
+      margin-bottom: 0.6rem;
+      border-left: 3px solid var(--accent-soft);
+      padding-left: 0.5rem;
+    }
+    p {
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(13, 30, 55, 0.95), rgba(6, 16, 32, 0.98));
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(119, 181, 255, 0.18);
+    }
+    .steps-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 2.6fr) minmax(120px, 1.6fr);
+      gap: 0.7rem;
+      align-items: flex-start;
+      padding: 0.8rem 0.6rem;
+      border-bottom: 1px dashed rgba(114, 167, 238, 0.35);
+    }
+    @media (max-width: 700px) {
+      .steps-list li {
+        grid-template-columns: 32px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+      }
+      .steps-list li .step-image {
+        grid-column: 2 / -1;
+      }
+    }
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-soft);
+      color: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 0 18px rgba(82, 162, 244, 0.6);
+      margin-top: 0.25rem;
+    }
+    .step-text strong {
+      color: var(--text);
+    }
+    .step-text {
+      font-size: 0.95rem;
+    }
+    .step-image {
+      background: radial-gradient(circle at top, #233a63, #111c33);
+      border-radius: 10px;
+      border: 1px solid rgba(135, 198, 255, 0.4);
+      padding: 0.5rem 0.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      box-shadow: 0 0 18px rgba(54, 123, 201, 0.55);
+    }
+    .step-image-title {
+      font-weight: 600;
+      color: var(--accent-soft);
+      margin-bottom: 0.1rem;
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bread-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+    .chip {
+      background: rgba(19, 49, 86, 0.9);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--accent-soft);
+      border: 1px solid rgba(126, 195, 255, 0.45);
+      display: inline-block;
+      margin: 0.18rem 0.18rem 0 0;
+      white-space: nowrap;
+    }
+    .aside-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+      margin-bottom: 0.4rem;
+    }
+    .sources-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.9rem;
+    }
+    .sources-list li {
+      margin-bottom: 0.4rem;
+    }
+    a {
+      color: var(--accent-soft);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent-strong);
+      text-decoration: underline;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    footer {
+      padding: 0.9rem 2rem 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(118, 179, 248, 0.25);
+      background: #070f1c;
+      text-align: center;
+    }
+    ul.basic-list {
+      padding-left: 1.1rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    ul.basic-list li {
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Bake the World a Butter Place</h1>
+      <h2>How to turn flour, water, and a humble oven into everyday magic.</h2>
+    </header>
+
+    <main>
+      <div>
+        <section class="card">
+          <h3>What you need (no gadgets)</h3>
+          <p>These steps use only basic tools: a mixing bowl, spoon, your hands, and a standard oven.</p>
+          <ul class="basic-list">
+            <li>Flour (all‑purpose, bread, or whole wheat)</li>
+            <li>Water (lukewarm), salt, yeast, a little oil or butter, and sugar or honey</li>
+            <li>Large bowl, clean counter, baking sheet or loaf pan, and an oven</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>Oven-only bread: step‑by‑step</h3>
+          <ul class="steps-list">
+            <li>
+              <div class="step-number">1</div>
+              <div class="step-text">
+                <strong>Wake up the yeast.</strong>
+                In a bowl, mix lukewarm water with a pinch of sugar or honey, then sprinkle yeast on top and let it foam.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Close‑up of a glass bowl with cloudy, bubbly yeast mixture, shot from above on a cool blue countertop.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">2</div>
+              <div class="step-text">
+                <strong>Stir in the basics.</strong>
+                Add flour, salt, and a spoonful of oil or melted butter, mixing with a spoon until a shaggy dough forms.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Wooden spoon dragging through rough, floury dough in a deep navy-blue mixing bowl.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">3</div>
+              <div class="step-text">
+                <strong>Knead by hand.</strong>
+                Turn the dough onto a lightly floured surface and knead for about 8–10 minutes until smooth and stretchy.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Hands pushing soft dough on a cool-toned counter, motion blur on the fingers and soft side lighting.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">4</div>
+              <div class="step-text">
+                <strong>Let it rise.</strong>
+                Shape into a ball, place in a lightly oiled bowl, cover, and let it double in size in a warm spot.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Before-and-after style shot of dough in a transparent bowl, first small, then puffed up against a blue background.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">5</div>
+              <div class="step-text">
+                <strong>Shape your loaf.</strong>
+                Gently deflate the dough, roll or pat it into a log, and place it on a baking sheet or in a greased loaf pan.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Neatly shaped loaf resting in a metal pan on a slate-blue baking tray, scored with diagonal cuts.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">6</div>
+              <div class="step-text">
+                <strong>Final rise and bake.</strong>
+                Let the shaped loaf puff up again while the oven preheats, then bake until deep golden and hollow‑sounding when tapped.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Inside-the-oven shot of glowing golden loaves, framed by the dark oven door and cool blue reflections.</div>
+              </div>
+            </li>
+            <li>
+              <div class="step-number">7</div>
+              <div class="step-text">
+                <strong>Cool and enjoy.</strong>
+                Cool on a rack so the crust stays crisp, then slice and serve while still slightly warm.  
+              </div>
+              <div class="step-image">
+                <div class="step-image-title">Picture idea</div>
+                <div>Steam curling from sliced bread on a wire rack, with butter melting on one slice and a blue mug in the background.</div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>Try these bread styles</h3>
+          <p>Once you know the basic method, switch flours, shapes, and toppings to explore different breads using only your oven.</p>
+          <div class="bread-types">
+            <div>
+              <span class="chip">Sandwich white</span>
+              <span class="chip">Whole wheat</span>
+              <span class="chip">Multigrain</span>
+              <span class="chip">Rye</span>
+            </div>
+            <div>
+              <span class="chip">French baguette</span>
+              <span class="chip">Italian loaf</span>
+              <span class="chip">Ciabatta</span>
+              <span class="chip">Focaccia</span>
+            </div>
+            <div>
+              <span class="chip">Pita</span>
+              <span class="chip">Flatbread / naan</span>
+              <span class="chip">Irish soda bread</span>
+              <span class="chip">Sourdough (oven bake)</span>
+            </div>
+            <div>
+              <span class="chip">Banana bread</span>
+              <span class="chip">Brioche-style</span>
+              <span class="chip">Challah-style</span>
+              <span class="chip">Quick breads</span>
+            </div>
+          </div>
+          <p class="note">Many of these follow the same steps above, with different doughs, shaping, or enrichment (eggs, butter, milk). <a href="https://www.liveeatlearn.com/types-of-bread/" target="_blank" rel="noopener">Explore more bread types</a>.</p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <div class="aside-title">Inspiration & further reading</div>
+          <p>These links give full recipes and detailed photos or videos for oven‑only homemade bread.</p>
+          <ul class="sources-list">
+            <li>
+              <a href="https://butterwithasideofbread.com/homemade-bread/" target="_blank" rel="noopener">
+                Easy homemade sandwich bread (no bread machine)
+              </a>
+            </li>
+            <li>
+              <a href="https://1840farm.com/2018/01/homemade-bread-without-a-mixer/" target="_blank" rel="noopener">
+                How to make bread by hand (no mixer)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.artofmanliness.com/living/food-drink/bread-baking-101-beginners/" target="_blank" rel="noopener">
+                Bread baking 101: beginner’s guide
+              </a>
+            </li>
+            <li>
+              <a href="https://www.liveeatlearn.com/types-of-bread/" target="_blank" rel="noopener">
+                Visual guide to 30+ bread types
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=GWOJovFzWfw" target="_blank" rel="noopener">
+                Video: oven-only bread from scratch (no machines)
+              </a>
+            </li>
+          </ul>
+          <p class="note">Always respect recipe creators’ instructions and copyright; use these links for learning and inspiration rather than copying text word‑for‑word.</p>
+        </section>
+
+        <section class="card">
+          <div class="aside-title">Quick success tips</div>
+          <ul class="basic-list">
+            <li>Water should feel warm, not hot, so it does not kill the yeast.</li>
+            <li>If dough is sticky, add flour a spoonful at a time until it is smooth but still soft.</li>
+            <li>Let bread cool at least 20–30 minutes before slicing to keep the crumb tender.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      Simple, oven‑only bread making page with cool blue styling. External links go to independent recipe authors and guides. [1840 Farm, Art of Manliness, Live Eat Learn, Butter with a Side of Bread, YouTube tutorials][web:18][web:21][web:20][web:24][web:16]
+    </footer>
+  </div>
+</body>
+</html>
